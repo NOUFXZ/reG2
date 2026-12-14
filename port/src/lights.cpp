@@ -177,7 +177,7 @@ void CarLights(Car* pCar)
         f32 y;
         if (bits.mask_bit(kHead[i]) && LampPosition(pSprite, kHeadlightDelta, i == 1, x, y))
         {
-            AddLight(x, y, z, 1.2f, 110, kHalogen, fx, fy, 0.06f);
+            AddLight(x, y, z, 1.2f, static_cast<s32>(110.0f * PortDayNight::LightsShare()), kHalogen, fx, fy, 0.06f);
         }
         // A small red glow behind a brake light while the game shows it lit (Car::UpdateBrakeLights).
         if (bits.mask_bit(kBrake[i]) && LampPosition(pSprite, kBrakeLightDelta, i == 1, x, y))
